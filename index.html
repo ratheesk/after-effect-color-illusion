@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color After-effect Illusion Lab</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Linking CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-eye me-3"></i>Color Aftere-ffect Illusion Lab
+                    </h1>
+                    <p class="lead mb-4">Explore the fascinating world of visual perception through interactive color
+                        after-effect illusions. Discover how your brain processes color and creates phantom images.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-palette fa-8x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Illusion Card -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-transparent">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-circle-notch me-2"></i>Interactive After-effect Demonstration
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="illusion-canvas" id="canvas" style="width: 100%; height: 400px;">
+                            <div class="fixation-cross">+</div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Instructions:</strong> Focus on the central cross (+) for 15-30 seconds. Watch
+                                as colored dots disappear and reappear, revealing complementary after-effect colors!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="col-lg-4">
+                <div class="control-panel">
+                    <h4 class="mb-3"><i class="fas fa-sliders-h me-2"></i>Controls</h4>
+
+                    <div class="control-group">
+                        <label for="circleCount">Number of Circles:</label>
+                        <select id="circleCount" class="form-select">
+                            <option value="1">1 Circle (Classic Lilac Chaser)</option>
+                            <option value="2">2 Circles</option>
+                            <option value="3" selected>3 Circles (Multi-Color)</option>
+                            <option value="4">4 Circles</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="dotCount">Dots per Circle:</label>
+                        <input type="range" id="dotCount" class="form-range" min="6" max="16" value="12">
+                        <small class="text-light">Current: <span id="dotCountValue">12</span></small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="rotationSpeed">Rotation Speed:</label>
+                        <input type="range" id="rotationSpeed" class="form-range" min="1" max="10" value="3">
+                        <small class="text-light">Current: <span id="speedValue">3</span></small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="gapCount">Number of Gaps:</label>
+                        <input type="range" id="gapCount" class="form-range" min="1" max="3" value="1">
+                        <small class="text-light">Current: <span id="gapValue">1</span></small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="primaryColor">Primary Color:</label>
+                        <input type="color" id="primaryColor" class="form-control" value="#ff00ff">
+                    </div>
+
+                    <div class="control-group">
+                        <button id="startStop" class="btn btn-primary w-100">
+                            <i class="fas fa-play me-2"></i>Start Animation
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="resetAnimation" class="btn btn-outline-light w-100">
+                            <i class="fas fa-redo me-2"></i>Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explanation Section -->
+        <div class="explanation-section">
+            <h2 class="mb-4"><i class="fas fa-brain me-2"></i>The Science Behind Color After-effects</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>What You're Experiencing</h4>
+                    <p>The color after-effect illusion demonstrates several fundamental principles of visual perception.
+                        When you stare at the central cross, you'll notice:</p>
+                    <ul>
+                        <li><strong>Disappearing dots:</strong> Due to Troxler fading, stationary elements fade from
+                            peripheral vision</li>
+                        <li><strong>Phantom colors:</strong> Complementary colors appear where gaps rotate</li>
+                        <li><strong>Complete transformation:</strong> With steady fixation, you may see only rotating
+                            phantom dots</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h4>The Mechanisms</h4>
+                    <p>This illusion combines three key visual phenomena:</p>
+                    <ul>
+                        <li><strong>Troxler Fading:</strong> Objects in peripheral vision disappear when you fixate
+                            centrally</li>
+                        <li><strong>Color Opponency:</strong> Your visual system processes colors in opposing pairs
+                            (red-green, blue-yellow)</li>
+                        <li><strong>Neural Adaptation:</strong> Prolonged exposure to a color reduces sensitivity,
+                            creating aftereffects</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="science-highlight">
+                <h5><i class="fas fa-microscope me-2"></i>Color Opponency Theory</h5>
+                <p>Your eyes contain three types of color-sensitive cone cells (roughly red, green, and blue sensitive).
+                    However, your brain processes color information through opponent channels: red versus green, and
+                    blue versus yellow. When you adapt to one color, the opposing channel becomes more dominant,
+                    creating the complementary aftereffect color.</p>
+            </div>
+
+            <h4>Try These Experiments</h4>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title"><i class="fas fa-adjust me-2"></i>Single Color Test</h6>
+                            <p class="card-text">Set to 1 circle with magenta dots. The classic "Lilac Chaser" will show
+                                you a rotating green spot.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title"><i class="fas fa-palette me-2"></i>Multiple Gaps</h6>
+                            <p class="card-text">Increase gaps to 2-3 and watch how aftereffects fade from position to
+                                position.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title"><i class="fas fa-circle me-2"></i>Color Variations</h6>
+                            <p class="card-text">Try different colors and observe their complementary aftereffects:
+                                red→cyan, yellow→blue, etc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="references">
+            <h3 class="mb-4"><i class="fas fa-book me-2"></i>References & Further Reading</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Original Sources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-external-link-alt me-2"></i>
+                            <a href="https://michaelbach.de/ot/col-lilacChaser/" class="reference-link" target="_blank">
+                                Michael Bach's Lilac Chaser (Original)
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-external-link-alt me-2"></i>
+                            <a href="https://www.cogsci.nl/illusions/colour-after-effect" class="reference-link"
+                                target="_blank">
+                                Sebastiaan Mathôt's Color After-Effect
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-user me-2"></i>
+                            <strong>Inventor:</strong> Jeremy L. Hinton (2005)
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Scientific Literature</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Zaidi Q, Ennis R, Cao D, Lee B (2012). Neural locus of color after-image. <em>Current
+                                Biology</em>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-wikipedia-w me-2"></i>
+                            <a href="https://en.wikipedia.org/wiki/Lilac_chaser" class="reference-link" target="_blank">
+                                Wikipedia: Lilac Chaser
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h5 class="mt-4">Related Phenomena</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-eye me-2"></i>Troxler Fading</li>
+                        <li><i class="fas fa-adjust me-2"></i>Negative Afterimages</li>
+                        <li><i class="fas fa-palette me-2"></i>Color Opponency Theory</li>
+                        <li><i class="fas fa-brain me-2"></i>Neural Adaptation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Link JS file -->
+    <script src="script.js"></script>
+</body>
+
+</html>
